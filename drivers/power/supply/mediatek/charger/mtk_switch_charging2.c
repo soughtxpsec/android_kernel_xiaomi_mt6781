@@ -1103,10 +1103,10 @@ static int mtk_switch_chr_cc(struct charger_manager *info)
 		}
 	}
 */
+#ifdef CONFIG_BQ2597X_CHARGE_PUMP
 	if (mt_chg->usb_desc.type != POWER_SUPPLY_TYPE_USB_HVDCP)
 		qc2_recheck = 0;
 
-#ifdef CONFIG_BQ2597X_CHARGE_PUMP
 	if (adapter_is_support_pd_pps() &&
 		battery_capacity < 90 && !bq_charge_done &&
 		(info->sw_jeita.sm == TEMP_T2_TO_T3 ||
@@ -1131,7 +1131,9 @@ static int mtk_switch_chr_cc(struct charger_manager *info)
 			chr_err("%s: enter PDC!\n", __func__);
 			info->stop_pdc_with_dis_hv = false;
 			swchgalg->state = CHR_PDC;
+#ifdef CONFIG_BQ2597X_CHARGE_PUMP
 			mt_chg->usb_desc.type = POWER_SUPPLY_TYPE_USB_PD;
+#endif
 			charger_enable_vbus_ovp(info, false);
 			if (mtk_pe20_get_is_enable(info)) {
 				mtk_pe20_set_is_enable(info, false);

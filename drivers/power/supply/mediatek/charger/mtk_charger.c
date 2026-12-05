@@ -88,7 +88,7 @@ struct charger_manager *p_info = NULL;
 
 static int default_rate_seq[2] = {0, 30};
 
-#if CONFIG_TOUCHSCREEN_COMMON
+#ifdef CONFIG_TOUCHSCREEN_COMMON
 
 typedef struct touchscreen_usb_piugin_data {
 		bool valid;
@@ -3029,7 +3029,7 @@ static int charger_routine_thread(void *arg)
 
 		is_charger_on = mtk_is_charger_on(info);
 
-#if CONFIG_TOUCHSCREEN_COMMON
+#ifdef CONFIG_TOUCHSCREEN_COMMON
 		g_touchscreen_usb_pulgin.usb_plugged_in = is_charger_on;
 		if (g_touchscreen_usb_pulgin.valid) {
 				g_touchscreen_usb_pulgin.event_callback();

@@ -21,11 +21,10 @@
 #include <linux/err.h>
 #include <linux/bitops.h>
 #include <linux/math64.h>
-#include <charger_class.h>
-#include <mtk_charger.h>
+#include <mt-plat/v1/mtk_charger.h>
 #include <tcpm.h>
-#include <mt-plat/charger_class.h>
-#include <mt-plat/charger_type.h>
+#include <mt-plat/v1/charger_class.h>
+#include <mt-plat/v1/charger_type.h>
 #include <mtk_charger_intf.h>
 #include <mt-plat/upmu_common.h>
 #include <mt-plat/mtk_boot.h>

@@ -8,9 +8,9 @@
 #include <linux/power_supply.h>
 #include <linux/delay.h>
 #include <linux/workqueue.h>
-#include <mt-plat/charger_type.h>
-#include <mt-plat/mtk_charger.h>
-#include <mt-plat/prop_chgalgo_class.h>
+#include <mt-plat/v1/charger_type.h>
+#include <mt-plat/v1/mtk_charger.h>
+#include <mt-plat/v1/prop_chgalgo_class.h>
 #include "pd_policy_manager.h"
 #include "mtk_charger_intf.h"
 #include <linux/timex.h>

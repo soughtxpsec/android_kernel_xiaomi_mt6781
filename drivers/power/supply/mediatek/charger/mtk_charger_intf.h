@@ -484,6 +484,8 @@ struct charger_manager {
 	bool cmd_discharging;
 	bool safety_timeout;
 	bool vbusov_stat;
+	bool cp_status;
+	bool stop_charging;
 
 	/* battery warning */
 	unsigned int notify_code;
@@ -572,6 +574,7 @@ struct charger_manager {
 	/*thermal level*/
 	int system_temp_level;
 	int system_temp_level_max;
+	int thermal_mitigation_current;
         int set_temp_enable;
 	int set_temp_num;
 

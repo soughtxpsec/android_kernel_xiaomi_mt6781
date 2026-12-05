@@ -24,8 +24,8 @@
 #include <linux/debugfs.h>
 #include <linux/bitops.h>
 #include <linux/math64.h>
-#include <mt-plat/charger_class.h>
-#include <mt-plat/charger_type.h>
+#include <mt-plat/v1/charger_class.h>
+#include <mt-plat/v1/charger_type.h>
 /* add notify vbusov, eoc, rechg */
 #include <mtk_charger_intf.h>
 #include "sc8551.h"

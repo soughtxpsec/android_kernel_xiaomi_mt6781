@@ -15,7 +15,7 @@
 #include <mt-plat/rt-regmap.h>
 #endif /* #ifdef CONFIG_RT_REGMAP */
 #if defined(CONFIG_MTK_GAUGE_VERSION) && (CONFIG_MTK_GAUGE_VERSION == 30)
-#include <mt-plat/charger_class.h>
+#include <mt-plat/v1/charger_class.h>
 #include "mtk_charger_intf.h"
 #endif /* #if (CONFIG_MTK_GAUGE_VERSION == 30) */
 

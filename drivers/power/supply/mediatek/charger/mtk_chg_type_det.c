@@ -179,12 +179,10 @@ struct chg_type_info {
 	int usb_plug;
 	int voltage_max;
 	int mtbf_chg_curr;
-#ifdef CONFIG_BQ2597X_CHARGE_PUMP
 	int pd_verifed;
 	int pd_active;
 	int pd_type;
 	int apdo_max;
-#endif
 };
 
 #ifdef CONFIG_FPGA_EARLY_PORTING
@@ -765,7 +763,7 @@ static int mt_usb_set_property(struct power_supply *psy,
 	enum power_supply_property psp, const union power_supply_propval *val)
 {
 	struct mt_charger *mtk_chg = power_supply_get_drvdata(psy);
-	int rc;
+	int rc __maybe_unused;
 
 	if (!mtk_chg) {
 		pr_notice("%s: no mtk chg data\n", __func__);

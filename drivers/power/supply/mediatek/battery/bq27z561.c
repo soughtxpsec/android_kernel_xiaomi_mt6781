@@ -31,7 +31,7 @@
 #include <linux/ktime.h>
 //#include <linux/pmic-voter.h>
 //#include "step-chg-jeita.h"
-#include <mt-plat/charger_class.h>
+#include <mt-plat/v1/charger_class.h>
 
 //#include <linux/power/mtk_charger_intf_mi.h>
 #include "../charger/mtk_charger_init.h"

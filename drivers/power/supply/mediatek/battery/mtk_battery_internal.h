@@ -971,7 +971,7 @@ struct mtk_battery {
 
 /* mtk_power_misc */
 enum {
-	NORMAL = 0,
+	SHUTDOWN_FACTOR_NORMAL = 0,
 	OVERHEAT,
 	SOC_ZERO_PERCENT,
 	UISOC_ONE_PERCENT,

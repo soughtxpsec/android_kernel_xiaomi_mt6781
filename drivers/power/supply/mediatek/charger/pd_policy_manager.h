@@ -14,8 +14,8 @@
 #include <linux/workqueue.h>
 #include <linux/power_supply.h>
 #include <../../../misc/mediatek/typec/tcpc/inc/tcpm.h>
-#include <mt-plat/mtk_charger.h>
-#include <mt-plat/charger_class.h>
+#include <mt-plat/v1/mtk_charger.h>
+#include <mt-plat/v1/charger_class.h>
 
 enum pm_state {
     PD_PM_STATE_ENTRY,

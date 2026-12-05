@@ -8,7 +8,7 @@
 #include <linux/sched/clock.h> /* local_clock() */
 #include <linux/kthread.h>
 #include <linux/kernel.h>
-//#include <mt-plat/mtk_battery.h> fixme
+//#include <mt-plat/v1/mtk_battery.h> fixme
 #include "ccci_auxadc.h"
 
 #include "ccci_config.h"
