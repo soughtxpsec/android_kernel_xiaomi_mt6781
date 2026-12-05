@@ -477,6 +477,7 @@ struct charger_manager {
 	/* sw jeita */
 	bool enable_sw_jeita;
 	struct sw_jeita_data sw_jeita;
+	bool jeita_lcd_on_off;
 
 	/* dynamic_cv */
 	bool enable_dynamic_cv;

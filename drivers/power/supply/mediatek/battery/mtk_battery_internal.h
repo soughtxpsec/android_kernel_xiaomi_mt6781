@@ -807,6 +807,9 @@ struct mtk_battery {
 /*boot mode*/
 	int boot_mode;
 
+	/* charging call state */
+	bool charging_call_state;
+
 /*simulator log*/
 	struct simulator_log log;
 

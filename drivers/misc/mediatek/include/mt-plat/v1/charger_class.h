@@ -301,6 +301,8 @@ extern int charger_dev_get_adc_accuracy(struct charger_device *charger_dev,
 /* Prefer use charger_dev_get_adc api */
 extern int charger_dev_get_vbus(
 	struct charger_device *charger_dev, u32 *vbus);
+extern int charger_dev_get_vbat(
+	struct charger_device *charger_dev, u32 *vbat);
 extern int charger_dev_get_ibus(
 	struct charger_device *charger_dev, u32 *ibus);
 extern int charger_dev_get_ibat(

@@ -1646,6 +1646,46 @@ int charger_get_vbus(void)
 	return vchr;
 }
 
+int charger_get_vbat(void)
+{
+	int ret = 0;
+	u32 vbat = 0;
+
+	if (pinfo == NULL)
+		return 0;
+	ret = charger_dev_get_vbat(pinfo->chg1_dev, &vbat);
+	if (ret < 0) {
+		chr_err("%s: get vbat failed: %d\n", __func__, ret);
+		return ret;
+	}
+
+	return vbat / 1000;
+}
+
+int charger_get_ichg(void)
+{
+	int ret = 0;
+	u32 ichg = 0;
+
+	if (pinfo == NULL)
+		return 0;
+	ret = charger_dev_get_charging_current(pinfo->chg1_dev, &ichg);
+	if (ret < 0) {
+		chr_err("%s: get ichg failed: %d\n", __func__, ret);
+		return ret;
+	}
+
+	return ichg / 1000;
+}
+
+int get_jeita_lcd_on_off(void)
+{
+	if (pinfo == NULL)
+		return 0;
+
+	return pinfo->jeita_lcd_on_off;
+}
+
 /* internal algorithm common function end */
 
 /* sw jeita */

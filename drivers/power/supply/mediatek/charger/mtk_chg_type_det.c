@@ -556,8 +556,34 @@ int get_quick_charge_type(struct mt_charger *mtk_chg)
 
 	return 0;
 }
+
+int get_constant_current_max(void)
+{
+	int ret = 0;
+	union power_supply_propval propval = {0,};
+	struct power_supply *bms = NULL;
+
+	bms = power_supply_get_by_name("bms");
+	if (!bms) {
+		pr_err("%s: get power supply failed\n", __func__);
+		return -EINVAL;
+	}
+
+	ret = power_supply_get_property(bms,
+			POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX,
+			&propval);
+	if (ret < 0) {
+		pr_err("%s: psy type failed, ret = %d\n", __func__, ret);
+		return ret;
+	}
+
+	return propval.intval;
+}
+
 extern int charger_dev_get_vendor_id(struct charger_device *chg_dev, u32 *vendor_id);
+#ifdef CONFIG_CHARGER_BQ2589X
 extern int get_charger_type(void);
+#endif
 static int mt_usb_get_property(struct power_supply *psy,
 	enum power_supply_property psp, union power_supply_propval *val)
 {
@@ -570,10 +596,13 @@ static int mt_usb_get_property(struct power_supply *psy,
 	struct power_supply *cp_psy;
 	int ret;
 
+#ifdef CONFIG_CHARGER_BQ2589X
 	int temp = 0;
+
 	temp = get_charger_type();
 	if (HVDCP_CHARGER == temp)
 		mtk_chg->chg_type = HVDCP_CHARGER;
+#endif
 
 #ifdef CONFIG_XMUSB350_DET_CHG
 	int rc = 0;

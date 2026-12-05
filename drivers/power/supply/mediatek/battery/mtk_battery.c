@@ -287,6 +287,11 @@ bool is_battery_init_done(void)
 	return gm.is_probe_done;
 }
 
+bool get_charging_call_state(void)
+{
+	return gm.charging_call_state;
+}
+
 struct tag_bootmode {
 	u32 size;
 	u32 tag;
