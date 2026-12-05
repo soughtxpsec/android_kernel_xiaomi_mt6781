@@ -143,6 +143,13 @@ mt_gpufreq_set_power_limit_by_pbm(unsigned int limited_power)
 	pr_warn_ratelimited("%s not ready\n", __func__);
 }
 
+void __attribute__ ((weak))
+register_dlpt_notify(void (*dlpt_callback)(unsigned int val),
+		     enum DLPT_PRIO_TAG prio_val)
+{
+	pr_warn_ratelimited("%s not ready\n", __func__);
+}
+
 #if (defined(CONFIG_MACH_MT6877) \
 	|| defined(CONFIG_MACH_MT6768) \
 	|| defined(CONFIG_MACH_MT6781) \
