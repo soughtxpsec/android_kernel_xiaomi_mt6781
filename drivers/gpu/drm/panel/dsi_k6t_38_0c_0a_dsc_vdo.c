@@ -77,7 +77,7 @@ struct lcm {
 	bool LCM_SLEEP_IN;
 };
 
-struct drm_notifier_data g_notify_data;
+static struct drm_notifier_data g_notify_data;
 
 struct LCM_setting_table {
 	unsigned int cmd;
