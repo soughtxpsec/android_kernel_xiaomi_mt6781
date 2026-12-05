@@ -5,6 +5,7 @@
 
 # board id
 obj-y += board_id.o
+obj-$(CONFIG_AW8622_HAPTIC)	+= aw8622_haptic/
 
 obj-$(CONFIG_IBM_ASM)		+= ibmasm/
 obj-$(CONFIG_IBMVMC)		+= ibmvmc.o

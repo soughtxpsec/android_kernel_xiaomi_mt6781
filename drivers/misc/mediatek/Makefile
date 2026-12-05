@@ -201,3 +201,4 @@ obj-$(CONFIG_MTK_FREQ_HOPPING) += freqhopping/
 obj-$(CONFIG_MTK_TASK_TURBO) += task_turbo/
 
 obj-$(CONFIG_MTK_ULTRASND_PROXIMITY) += elliptic/
+obj-$(CONFIG_INPUT_AW862XX_HAPTIC) += haptic_nv/
