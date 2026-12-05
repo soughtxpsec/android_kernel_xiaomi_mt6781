@@ -174,6 +174,10 @@ struct io_pgtable_ops {
 				unsigned long iova);
 	uint64_t (*iova_to_pte)(struct io_pgtable_ops *ops,
 		    unsigned long iova);
+#ifdef CONFIG_MTK_IOMMU_V2
+	int (*switch_acp)(struct io_pgtable_ops *ops,
+			  unsigned long iova, size_t size, bool is_acp);
+#endif
 
 };
 
