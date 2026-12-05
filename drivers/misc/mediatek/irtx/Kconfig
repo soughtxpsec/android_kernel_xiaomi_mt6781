@@ -1,6 +1,7 @@
 config MTK_IRTX_PWM_SUPPORT
 	bool "MediaTek consumer IR tansmitter"
 	depends on MTK_PWM
+	select RC_CORE
 	help
 	  This selects MediaTek(R) internal IRTX driver.
 	  IRTX is used as remove controller to control machine, like TV.
