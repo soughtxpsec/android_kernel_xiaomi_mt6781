@@ -1302,6 +1302,10 @@ config TOUCHSCREEN_ROHM_BU21023
 	  To compile this driver as a module, choose M here: the
 	  module will be called bu21023_ts.
 
+source "drivers/input/touchscreen/goodix_gtx8/Kconfig"
+
+source "drivers/input/touchscreen/xiaomi/Kconfig"
+
 config TOUCHSCREEN_MTK_TOUCH
 	string "Touch IC name for Mediatek package"
 	help
