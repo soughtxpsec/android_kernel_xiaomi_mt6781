@@ -521,6 +521,22 @@ config UID_SYS_STATS
 	  Per UID based io statistics exported to /proc/uid_io
 	  Per UID based procstat control in /proc/uid_procstat
 
+config ANT_CHECK
+	tristate "ant check gpio"
+	help
+	  Say 'y' here to support antenna check GPIO.
+
+config MI_FS
+	bool "Enable Mi fs Driver"
+	default n
+	help
+	  MI fs information driver includes cpumaxfreq information.
+
+config SIMTRAY_STATUS
+	tristate "Xiaomi SIM tray status"
+	help
+	  Say 'y' here to support SIM tray GPIO detection
+
 config UID_SYS_STATS_DEBUG
 	bool "Per-TASK statistics"
 	depends on UID_SYS_STATS
