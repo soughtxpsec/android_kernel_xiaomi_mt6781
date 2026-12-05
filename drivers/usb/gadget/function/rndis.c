@@ -998,6 +998,17 @@ int rndis_set_param_medium(struct rndis_params *params, u32 medium, u32 speed)
 }
 EXPORT_SYMBOL_GPL(rndis_set_param_medium);
 
+void rndis_set_max_pkt_xfer(struct rndis_params *params, u8 max_pkt_per_xfer)
+{
+	pr_debug("%s:\n", __func__);
+
+	if (!params)
+		return;
+
+	params->max_pkt_per_xfer = max_pkt_per_xfer;
+}
+EXPORT_SYMBOL_GPL(rndis_set_max_pkt_xfer);
+
 void rndis_add_hdr(struct sk_buff *skb)
 {
 	struct rndis_packet_msg_type *header;
