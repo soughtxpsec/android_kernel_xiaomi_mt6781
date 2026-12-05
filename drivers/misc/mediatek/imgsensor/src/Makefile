@@ -9,7 +9,10 @@ ARCH_MTK_PROJECT := $(subst ",,$(CONFIG_ARCH_MTK_PROJECT))
 MTK_PLATFORM_PATH_ROOT := $(srctree)/drivers/misc/mediatek/mach/$(MTK_PLATFORM)
 MTK_PROJECT_PATH_ROOT := $(srctree)/drivers/misc/mediatek/mach/$(MTK_PLATFORM)/$(ARCH_MTK_PROJECT)
 
-ifeq ($(MTK_PROJECT),sea)
+ifneq ($(filter viva vida,$(ARCH_MTK_PROJECT) $(MTK_PROJECT)),)
+CONFIG_MTK_PLATFORM_SENSOR := viva
+KBUILD_CFLAGS += -D__XIAOMI_CAMERA__
+else ifeq ($(MTK_PROJECT),sea)
 CONFIG_MTK_PLATFORM_SENSOR := sea
 KBUILD_CFLAGS += -D__XIAOMI_CAMERA__
 else

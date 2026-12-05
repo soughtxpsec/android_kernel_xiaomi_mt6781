@@ -11,7 +11,20 @@
 
 #define MAX_EEPROM_SIZE_16K 0x4000
 
+extern unsigned int ov02b1b_sunny_read_otp_info(struct i2c_client *client,
+	unsigned int addr, unsigned char *data, unsigned int size);
+extern unsigned int ov02b1b_truly_read_otp_info(struct i2c_client *client,
+	unsigned int addr, unsigned char *data, unsigned int size);
+
 struct stCAM_CAL_LIST_STRUCT g_camCalList[] = {
+	{S5KHM2SD_MAIN_SUNNY_SENSOR_ID, 0xA2, Common_read_region},
+	{S5KHM2SD_MAIN_OFILM_SENSOR_ID, 0xA2, Common_read_region},
+	{HI1634Q_FRONT_OFILM_SENSOR_ID, 0xA2, Common_read_region},
+	{HI1634Q_FRONT_QTECH_SENSOR_ID, 0xA2, Common_read_region},
+	{OV8856_ULTRA_AAC_SENSOR_ID,    0xA0, Common_read_region},
+	{IMX355_ULTRA_SUNNY_SENSOR_ID,  0xA0, Common_read_region},
+	{OV02B1B_DEPTH_SUNNY_SENSOR_ID, 0xFF, ov02b1b_sunny_read_otp_info},
+	{OV02B1B_DEPTH_TRULY_SENSOR_ID, 0xFF, ov02b1b_truly_read_otp_info},
 // K7S Start
 	{S5KHM2SD_MAIN_OFILM_SENSOR_ID, 0xA2, Common_read_region},
 	{S5KHM2SD_MAIN_SEMCO_SENSOR_ID, 0xA2, Common_read_region},
