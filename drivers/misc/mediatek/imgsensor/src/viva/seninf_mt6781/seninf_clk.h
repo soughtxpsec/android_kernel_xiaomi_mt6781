@@ -164,7 +164,7 @@ struct SENINF_CLK {
 	atomic_t wakelock_cnt;
 
 #ifdef CONFIG_PM_SLEEP
-	struct wakeup_source seninf_wake_lock;
+	struct wakeup_source *seninf_wake_lock;
 #endif
 };
 
