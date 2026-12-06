@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Awinic AW87xxx speaker amplifier
+#
+
+config SND_SOC_AW87XXX
+	tristate "Awinic AW87xxx speaker amplifier"
+	depends on I2C
+	help
+	  Say Y or M to enable the Awinic AW87xxx smart speaker
+	  amplifier driver. It is used on several MediaTek boards.
+
+	  To compile this driver as a module, choose M here: the module
+	  will be called aw87xxx.

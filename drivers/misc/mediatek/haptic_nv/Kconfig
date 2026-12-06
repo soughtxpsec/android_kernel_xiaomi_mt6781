@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Awinic AW862xx haptic motor driver
+#
+
+config INPUT_AW862XX_HAPTIC
+	tristate "Awinic AW8624/AW8622x haptic motor driver"
+	depends on I2C
+	help
+	  Say Y here to enable the Awinic AW8624/AW8622x haptic motor
+	  driver. It is used on several MediaTek boards and exposes the
+	  haptic device through the input subsystem.
+
+	  To compile this driver as a module, choose M here: the module
+	  will be called haptic.
