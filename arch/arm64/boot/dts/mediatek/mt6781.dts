@@ -1425,6 +1425,11 @@
         compatible = "mediatek, swtp-eint";
         };
 
+	//add for swtp1 by longcheer begin
+	swtp_1: swtp_1 {
+		compatible = "mediatek, swtp1-eint";
+	};
+
 	//add for swtp by longcheer begin
 	ant_check {
 		compatible = "longcheer,ant_check";
