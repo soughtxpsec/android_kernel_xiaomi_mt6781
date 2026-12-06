@@ -1,6 +1,8 @@
 /*
- * Auto-generated from drivers/misc/mediatek/dws/mt6785/vida.dws
- * (DrvGen-equivalent, MT6781 / vida). Do not edit by hand.
+ * MT6781 / vida customer overlay.
+ * Generated from drivers/misc/mediatek/dws/mt6785/vida.dws
+ * (DrvGen-equivalent) and aligned to the stock DTBO dump of
+ * OS1.0.4.0.TGDINXM.
  */
 
 &auxadc {
@@ -61,6 +63,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	clock-frequency = <400000>;
+	mediatek,use-push-pull;
 };
 
 &i2c6 {
@@ -105,7 +108,7 @@
 	GPIO_SIM2_SIO = <&pio 96 0>;
 };
 
-&pio {
+&gpio {
 	gpio_init_default =
 		<0 0 0 0 1 1 1>,
 		<1 0 0 0 1 0 1>,
@@ -145,7 +148,7 @@
 		<35 1 0 0 0 0 1>,
 		<36 1 0 0 0 0 0>,
 		<37 1 0 0 0 0 0>,
-		<38 3 0 0 0 0 0>,
+		<38 3 1 0 0 0 0>,
 		<39 1 0 0 1 0 0>,
 		<40 1 0 0 0 0 0>,
 		<41 1 0 0 0 0 0>,
@@ -175,15 +178,10 @@
 		<65 6 0 0 1 0 0>,
 		<66 6 0 0 1 0 0>,
 		<67 6 0 0 1 0 0>,
-		<68 1 0 0 0 0 1>,
-		<69 1 0 0 0 0 1>,
-		<70 1 0 0 1 1 1>,
-		<71 1 0 0 0 0 1>,
-		<72 0 1 0 1 0 1>,
+		<72 0 1 1 1 0 1>,
 		<73 0 1 0 1 0 1>,
 		<74 0 1 0 1 0 1>,
 		<75 0 1 0 1 0 1>,
-		<76 1 0 0 1 1 1>,
 		<77 0 1 0 1 0 1>,
 		<78 0 1 0 1 0 1>,
 		<79 0 1 0 1 0 1>,
@@ -191,7 +189,6 @@
 		<81 0 1 0 1 0 1>,
 		<82 0 0 0 1 0 1>,
 		<83 0 0 0 1 1 1>,
-		<84 1 0 0 0 0 0>,
 		<85 1 0 0 1 0 1>,
 		<86 1 0 0 1 0 1>,
 		<87 1 0 0 1 0 1>,
@@ -308,7 +305,27 @@
 		<198 0 0 0 1 0 0>,
 		<199 0 0 0 1 0 0>,
 		<200 0 0 0 1 1 0>,
-		<201 0 0 0 1 0 0>;
+		<201 0 0 0 1 0 0>,
+		<202 0 0 0 1 0 0>,
+		<203 0 0 0 1 0 0>,
+		<204 0 0 0 1 0 0>,
+		<205 0 0 0 1 0 0>,
+		<206 0 0 0 1 0 0>,
+		<207 0 0 0 1 0 0>,
+		<208 0 0 0 1 0 0>,
+		<209 0 0 0 1 0 0>,
+		<210 0 0 0 1 0 0>,
+		<211 0 0 0 1 0 0>,
+		<212 0 0 0 1 0 0>,
+		<213 0 0 0 1 0 0>,
+		<214 0 0 0 1 0 0>,
+		<215 0 0 0 1 0 0>,
+		<216 0 0 0 1 0 0>,
+		<217 0 0 0 1 0 0>,
+		<218 0 0 0 1 0 0>,
+		<219 0 0 0 1 0 0>,
+		<220 0 0 0 1 0 0>,
+		<221 0 0 0 1 0 0>;
 };
 
 &mrdump_ext_rst {
@@ -326,6 +343,22 @@
 &touch {
 	interrupt-parent = <&pio>;
 	interrupts = <13 2>;
+	status = "okay";
+};
+
+&swtp {
+	interrupt-parent = <&pio>;
+	interrupts = <29 8>;
+	deb-gpios = <&pio 29 0>;
+	debounce = <512000>;
+	status = "okay";
+};
+
+&swtp_1 {
+	interrupt-parent = <&pio>;
+	interrupts = <30 4>;
+	deb-gpios = <&pio 30 0>;
+	debounce = <512000>;
 	status = "okay";
 };
 
